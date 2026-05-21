@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Panel | CV Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="nav">
+    <span class="nav-title">CV and Job Description Matcher</span>
+    <div>
+        <a href="/" class="nav-link">HR Panel</a>
+        <a href="/applicants" class="nav-link">Applicants</a>
+        <a href="/apply" class="nav-link">Candidate Portal</a>
+    </div>
+</div>
+
+<div class="main">
+    <h2>HR Panel</h2>
+    <p class="subtitle">Manage the active job description and monitor applications</p>
+
+    <div class="hr-grid">
+        <div class="input-card">
+            <div class="card-header">
+                <h3>Active Job Description</h3>
+                <span class="card-hint">This is what all candidate CVs are matched against</span>
+            </div>
+            <textarea id="job_description" placeholder="Paste the job description here..."></textarea>
+            <div class="card-actions">
+                <button class="btn-primary" onclick="saveJD()">Save Job Description</button>
+                <button class="btn-secondary" onclick="clearJD()">Clear</button>
+            </div>
+            <div id="save-banner" class="save-banner" style="display:none;"></div>
+        </div>
+
+        <div class="side-panel">
+            <div class="info-card">
+                <h3>How it works</h3>
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">Paste and save the job description on the left</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">Share the Candidate Portal link with applicants</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">Candidates upload their CVs — Azure AI analyses them automatically</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">Applicants receive automatic emails based on their score</div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">5</div>
+                        <div class="step-text">View all results ranked by score in the Applicants page</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-top:16px;">
+                <h3>Candidate Portal</h3>
+                <p style="font-size:13px;color:#666;margin-bottom:12px;">Share this link with candidates so they can apply directly.</p>
+                <div class="link-box" id="portal-link">127.0.0.1:5000/apply</div>
+                <button class="btn-secondary" style="margin-top:10px;width:100%;" onclick="copyLink()">Copy Link</button>
+            </div>
+
+            <div class="info-card" style="margin-top:16px;">
+                <h3>Quick Stats</h3>
+                <div id="quick-stats">
+                    <p style="font-size:13px;color:#aaa;font-style:italic;">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants | CV Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .applicants-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e0e0e0; }
+        .applicants-table th { background: #f8f9fa; padding: 12px 16px; text-align: left; font-size: 13px; color: #888; font-weight: 600; border-bottom: 1px solid #e0e0e0; }
+        .applicants-table td { padding: 12px 16px; font-size: 13px; color: #1a1a2e; border-bottom: 1px solid #f0f0f0; }
+        .applicants-table tr:last-child td { border-bottom: none; }
+        .applicants-table tr:hover td { background: #f8f9fa; }
+        .score-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; color: white; }
+        .email-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+        .pill-sent { background: #e8f5e9; color: #2e7d32; }
+        .pill-failed { background: #ffebee; color: #c62828; }
+        .no-data { font-size: 13px; color: #aaa; font-style: italic; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="nav">
+    <span class="nav-title">CV and Job Description Matcher</span>
+    <div>
+        <a href="/" style="color:rgba(255,255,255,0.85);text-decoration:none;font-size:13px;margin-left:20px;">Analyse</a>
+        <a href="/applicants" style="color:rgba(255,255,255,0.85);text-decoration:none;font-size:13px;margin-left:20px;">Applicants</a>
+    </div>
+</div>
+<div class="main" style="max-width:1000px;">
+    <h2 style="margin-bottom:4px;">Applicant Tracker</h2>
+    <p class="subtitle">All CVs analysed — ranked by match score</p>
+
+    {% if applicants %}
+    <table class="applicants-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Score</th>
+                <th>Matched</th>
+                <th>Missing</th>
+                <th>Result</th>
+                <th>Email</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in applicants %}
+            <tr>
+                <td><strong>{{ a.name }}</strong></td>
+                <td>{{ a.email }}</td>
+                <td>
+                    <span class="score-pill" style="background:
+                        {% if a.score >= 80 %}#2e7d32
+                        {% elif a.score >= 60 %}#0078d4
+                        {% elif a.score >= 40 %}#e65100
+                        {% else %}#c62828{% endif %}">
+                        {{ a.score }}%
+                    </span>
+                </td>
+                <td>{{ a.matched }}</td>
+                <td>{{ a.missing }}</td>
+                <td>{{ a.recommendation | upper }}</td>
+                <td>
+                    <span class="email-pill {% if a.email_sent == 'sent' %}pill-sent{% else %}pill-failed{% endif %}">
+                        {{ a.email_sent }}
+                    </span>
+                </td>
+                <td>{{ a.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">No applicants yet. Go to the Analyse page and submit a CV.</p>
+    {% endif %}
+</div>
+</body>
+</html>

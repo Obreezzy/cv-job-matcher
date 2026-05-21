@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Now</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="nav">
+    <span class="nav-title">Candidate Application Portal</span>
+</div>
+
+<div id="no-jd-card" class="no-jd-card">
+    <h3>No Active Job Posting</h3>
+    <p>There are no active job postings at this time. Please check back later.</p>
+</div>
+
+<div id="apply-card" class="apply-card">
+    <h2>Apply for this Position</h2>
+    <p class="subtitle" id="apply-subtitle">Upload your CV and we will analyse your fit for the role instantly.</p>
+
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="applicant_name" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="applicant_email" placeholder="Your email address">
+    </div>
+    <div class="form-group">
+        <label>Upload Your CV</label>
+        <div class="upload-area" id="upload-area" ondrop="dropFile(event)" ondragover="dragOver(event)" ondragleave="dragLeave(event)">
+            <input type="file" id="cv_file" accept=".pdf,.docx,.txt" onchange="fileSelected()">
+            <label class="upload-label" for="cv_file" id="upload-label">Click to upload or drag and drop your CV here</label>
+            <p style="font-size:12px;color:#aaa;margin-top:6px;" id="upload-hint">Supports PDF, Word and text files</p>
+            <div id="file-preview" style="display:none;margin-top:10px;padding:10px;background:#f0f4f8;border-radius:8px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div id="file-icon" style="font-size:14px;font-weight:700;padding:6px 10px;border-radius:6px;"></div>
+                    <div>
+                        <div id="file-name" style="font-size:13px;font-weight:600;color:#1a1a2e;"></div>
+                        <div id="file-size" style="font-size:12px;color:#888;"></div>
+                    </div>
+                    <button onclick="clearFile()" style="margin-left:auto;background:none;border:none;color:#ccc;font-size:18px;cursor:pointer;padding:2px 6px;flex:none;width:auto;">x</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading" style="display:none;text-align:center;color:#888;font-size:14px;margin:16px 0;">
+        Analysing your CV with Azure AI — please wait...
+    </div>
+
+    <button class="apply-btn" onclick="submitApplication()">Submit Application</button>
+</div>
+
+<div id="success-card" class="success-card">
+    <h3>Application Submitted</h3>
+    <p id="success-message"></p>
+    <p style="margin-top:12px;font-size:13px;color:#388e3c;">Please check your email inbox for your results.</p>
+</div>
+<script src="{{ url_for('static', filename='apply.js') }}"></script>
+</body>
+</html>
